@@ -1,0 +1,140 @@
+/* Global styles - Define the overall appearance of the page */
+:root {
+    --bg: #000000;
+    --text: #b9660e;
+    --card-text: #eee7e7;
+    --card-border: #0a0808;
+    --hover-border: #ff6b35;
+}
+
+.light-theme {
+    --bg: #ffffff;
+    --text: #333333;
+    --card-text: #111111;
+    --card-border: #cccccc;
+    --hover-border: #ff6b35;
+}
+
+body {
+    background-color: var(--bg); /* Sets the background color using theme variables */
+    font-family: 'Helvetica Neue', Arial, sans-serif; /* Applies a clean, modern sans-serif font family for all text on the page */
+    margin: 0; /* Removes default margin around the body to eliminate unwanted spacing */
+    padding: 0; /* Removes default padding inside the body for a full-screen layout */
+    color: var(--text); /* Uses theme-based text color */
+    min-height: 100vh; /* Ensures the body takes at least the full viewport height, centering content vertically */
+    display: flex; /* Uses flexbox to layout the body as a flexible container */
+    flex-direction: column; /* Arranges child elements (heading and profiles) in a vertical column */
+    justify-content: center; /* Centers the content vertically within the viewport */
+    align-items: center; /* Centers the content horizontally within the viewport */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Main heading - Styles the "Quem está assistindo?" text */
+h1 {
+    text-align: center; /* Centers the heading text horizontally */
+    font-size: 2.5rem; /* Sets a large font size for prominence */
+    margin-bottom: 5rem; /* Adds space below the heading to separate it from the profiles */
+    font-weight: 300; /* Uses a light font weight for a sleek, modern look */
+}
+
+/* Profiles navigation - Layout for the container holding the profile cards */
+.profiles {
+    display: flex; /* Uses flexbox to arrange profile cards in a row */
+    justify-content: center; /* Centers the profile cards horizontally */
+    gap: 4rem; /* Adds space between each profile card */
+    flex-wrap: wrap; /* Allows profiles to wrap to the next line on smaller screens */
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+}
+
+.theme-toggle label {
+    display: block;
+    cursor: pointer;
+}
+
+.theme-toggle input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.theme-toggle .slider {
+    width: 46px;
+    height: 46px;
+    background: rgba(0, 0, 0, 0.18);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--card-text);
+    font-size: 1.2rem;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.theme-toggle .slider::before {
+    content: '☾';
+}
+
+.theme-toggle input:checked + .slider {
+    background: rgba(0, 0, 0, 0.28);
+}
+
+.theme-toggle input:checked + .slider::before {
+    content: '☀';
+}
+
+/* Individual profile cards - Styles for each clickable profile link */
+.profile {
+    text-decoration: none; /* Removes underline from the profile links */
+    color: var(--card-text); /* Uses theme-based text color for the profile names */
+    text-align: center; /* Centers the profile name text below the image */
+    transition: transform 0.3s ease; /* Adds a smooth transition for the hover scale effect */
+    display: block; /* Makes the link behave as a block element for better click area */
+}
+
+.profile:hover {
+    transform: scale(1.05); /* Slightly enlarges the profile card on hover for interactivity */
+    text-decoration: underline orange;
+}   
+
+.profile img {
+    width: 150px; /* Sets the width of the profile images */
+    height: 150px; /* Sets the height of the profile images, making them square */
+    border-radius: 50%; /* Makes the images circular */
+    border: 3px solid var(--card-border); /* Adds a border around the images */
+    transition: border-color 0.3s ease; /* Smoothly transitions the border color on hover */
+    object-fit: cover; /* Ensures the image fills the circular area without distortion */
+}
+
+.profile:hover img {
+    border-color: var(--hover-border); /* Changes the border on hover */
+}
+
+.profile figcaption {
+    
+    margin-top: 0.5rem; /* Adds space above the profile name text */
+    font-size: 1.2rem; /* Sets a slightly larger font size for the names */
+    font-weight: 400; /* Uses a normal font weight for readability */
+}
+
+/* Responsiveness - Adjusts styles for smaller screens */
+@media (max-width: 768px) {
+    .profile img {
+        width: 100px; /* Reduces image size on mobile for better fit */
+        height: 100px; /* Reduces image height on mobile */
+    }
+
+    h1 {
+        font-size: 2rem; /* Slightly reduces heading size on mobile */
+    }
+
+    .profiles {
+        gap: 1rem; /* Reduces gap between profiles on mobile */
+    }
+}

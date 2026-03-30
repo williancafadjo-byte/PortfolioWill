@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WillFlix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="theme-toggle">
+        <label>
+            <input type="checkbox" id="themeToggle" aria-label="Alternar modo claro e escuro">
+            <span class="slider"></span>
+        </label>
+    </div>
+    <main>
+        <h1>Bem vindx ao meu portfólio! O que esta procurando?</h1>
+        <section aria-label="Perfis disponíveis.">
+            <ul class="profiles">
+                <li class="profile">
+                    <a href="https://www.youtube.com/@williancafadjo7372" class="perfil">
+                        <figure>
+                            <img src="assets/youtubelogo.png"class="perfil"
+                                 alt="Logo do YouTube, um fundo vermelho com um triângulo branco no centro">
+                            <figcaption>Música</figcaption>
+                        </figure>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="https://github.com/williancafadjo-byte" class="perfil">
+                        <figure>
+                            <img src="assets/githublogo.png" alt="Logo do GitHub">
+                            <figcaption>Programação</figcaption>
+                        </figure>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="https://strudel.cc/#CnNldGNwbSgxNSkKJDpub3RlKCItIEMjIC0gYyMqMiBlIGMjIGUgYyMgLSBjIyoyIGUgYyMgW2YjIGUgYyNdQDMgZSIpCiAgLnNvdW5kKCJnbV9lbGVjdHJpY19ndWl0YXJfbXV0ZWQiKSAKJDpub3RlKCI8W0MjKjQgLSBDIzMgQyMzQDVdIFtCMio0IC0gQjIgQjJANV0gW0EyKjQgLSBBMiBBMkA1XSBbQjIqNCAtIEIyIEIyQDVdPiAiKS5zb3VuZCgiZ21fc2xhcF9iYXNzXzIiKS5scGYoMzAwMCkKICQ6bm90ZSgiPEMjMiBCMSo0IEExKjQgQjEqND4iKS5zb3VuZCgiZ21fZWxlY3RyaWNfYmFzc19maW5nZXIiKS5scGYoNzAwKQogICAkOnNvdW5kKCJ7W2JkIC0gLSBjcF1bLSAtIGNwIC1dWy0gLSAtIC1dW2NwIC0gLSAtXX0qMiIpLmxwZigyMDAwKQpzb3VuZCgiYmQgc2QgYmQgc2QgYmQgc2QgZGIgc2QsIGhoIGhoIGhoIGhoIikKJDpub3RlKCI8W0Q1IFtbRDUgRTVdW0M2IEE1IEY1IEM1XV0gRTUgW1tENSBFNV0gW0M2IEE1IEY1IEU1XV1dQDI%2BIikuc291bmQoImdtX2ZsdXRlIikubHBmKDUwMCkK">
+                        <figure>
+                            <img src="assets/Strudel logo.png"
+                                 alt="Logo do Strudel, um fundo azul com um 'S' branco no centro">
+                            <figcaption>Música e Programação</figcaption>
+                        </figure>
+                    </a>
+                </li>
+                <li class="profile">
+                    <a href="https://www.linkedin.com/in/willianolimpio" class="perfil">
+                        <figure>
+                            <img src="assets/logolinkedin.png"
+                                 alt="logo do linkedin, um fundo azul com um 'in' branco no centro">
+                            <figcaption>LinkedIn</figcaption>
+                        </figure>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-theme');
+            themeToggle.checked = true;
+        }
+        themeToggle.addEventListener('change', () => {
+            if (themeToggle.checked) {
+                document.body.classList.add('light-theme');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.body.classList.remove('light-theme');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
